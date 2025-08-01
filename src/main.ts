@@ -1,6 +1,19 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
+import { createCustomElement } from '@angular/elements';
 import { AppComponent } from './app/app.component';
+import { importProvidersFrom, inject } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { createApplication } from '@angular/platform-browser';
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+(async () => {
+  const ELEMENT_TAG = 'custom-element';
+
+  const app = await createApplication({
+    providers: [importProvidersFrom(BrowserModule)],
+  });
+
+  const customEl = createCustomElement(AppComponent, {
+    injector: app.injector,
+  });
+
+  customElements.define(ELEMENT_TAG, customEl);
+})();
